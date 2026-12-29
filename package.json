@@ -1,0 +1,49 @@
+{
+  "name": "manganese-browser",
+  "version": "1.0.0",
+  "description": "Manganese \u2014 privacy-focused Chromium browser for Fedora Atomic and OSIRIS Linux",
+  "main": "src/main.js",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/ui/app.js",
+    "dist:dir": "electron-builder --linux dir",
+    "dist:rpm": "electron-builder --linux rpm",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "dist:rpm:x64": "electron-builder --linux rpm --x64",
+    "dist:rpm:arm64": "electron-builder --linux rpm --arm64",
+    "dist:appimage:x64": "electron-builder --linux AppImage --x64",
+    "dist:appimage:arm64": "electron-builder --linux AppImage --arm64"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "org.osirislinux.manganese",
+    "productName": "Manganese",
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Network;WebBrowser;",
+      "target": [
+        "rpm",
+        "AppImage"
+      ],
+      "maintainer": "OSIRIS Linux Project",
+      "synopsis": "Privacy-focused Chromium browser",
+      "icon": "build/icon.png",
+      "desktopName": "org.osirislinux.manganese.desktop"
+    },
+    "rpm": {
+      "fpm": [
+        "--rpm-os",
+        "linux"
+      ]
+    }
+  }
+}

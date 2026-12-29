@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.osirislinux.Manganese</id>
+  <name>Manganese</name>
+  <summary>Privacy-oriented Chromium browser for OSIRIS Linux</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>Manganese is an Electron-based Chromium browser shell with privacy-oriented defaults and a custom interface.</p>
+  </description>
+  <launchable type="desktop-id">org.osirislinux.Manganese.desktop</launchable>
+  <url type="homepage">https://github.com/YOUR-USERNAME/manganese</url>
+  <releases>
+    <release version="1.0.0" date="2026-12-29"/>
+  </releases>
+  <provides>
+    <mediatype>text/html</mediatype>
+  </provides>
+</component>

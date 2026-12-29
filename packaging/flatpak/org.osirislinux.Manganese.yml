@@ -1,0 +1,36 @@
+app-id: org.osirislinux.Manganese
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: manganese-launcher
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --share=network
+  - --filesystem=xdg-download
+  - --filesystem=xdg-documents
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+modules:
+  - name: manganese
+    buildsystem: simple
+    build-commands:
+      - install -d /app/opt/manganese
+      - cp -a . /app/opt/manganese/
+      - install -Dm755 manganese-launcher /app/bin/manganese-launcher
+      - install -Dm644 org.osirislinux.Manganese.desktop /app/share/applications/org.osirislinux.Manganese.desktop
+      - install -Dm644 manganese.png /app/share/icons/hicolor/1024x1024/apps/org.osirislinux.Manganese.png
+      - install -Dm644 org.osirislinux.Manganese.metainfo.xml /app/share/metainfo/org.osirislinux.Manganese.metainfo.xml
+    sources:
+      - type: dir
+        path: ../../dist/linux-unpacked
+      - type: file
+        path: manganese-launcher
+      - type: file
+        path: org.osirislinux.Manganese.desktop
+      - type: file
+        path: manganese.png
+      - type: file
+        path: org.osirislinux.Manganese.metainfo.xml

@@ -1,0 +1,8 @@
+const $=id=>document.getElementById(id);let active=null;
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
+function render(d){active=d.active;$('tabs').replaceChildren();for(const t of d.tabs){const el=document.createElement('div');el.className='tab '+(t.id===active?'active':'');const b=document.createElement('button');b.textContent=t.title||'New tab';b.onclick=()=>manganese.activateTab(t.id);const x=document.createElement('button');x.textContent='×';x.onclick=()=>manganese.closeTab(t.id);el.append(b,x);$('tabs').append(el)}const t=d.tabs.find(x=>x.id===active);if(t&&document.activeElement!==$('address'))$('address').value=t.url||'';$('count').textContent=d.blocked+' blocked'}
+$('addressform').onsubmit=e=>{e.preventDefault();manganese.go($('address').value)};$('search').onsubmit=e=>{e.preventDefault();manganese.go($('query').value)};
+$('back').onclick=()=>manganese.back();$('forward').onclick=()=>manganese.forward();$('reload').onclick=()=>manganese.reload();$('home').onclick=()=>manganese.home();$('new').onclick=()=>manganese.newTab();
+$('privacy').onclick=()=>toast('Basic tracker denylist active. Not a full privacy audit.');
+$('menu').onclick=async()=>{if(confirm('Clear cookies, site storage and cache?')){await manganese.clear();toast('Browsing data cleared.')}};
+manganese.onTabs(render);manganese.onCount(n=>$('count').textContent=n+' blocked');manganese.onError(toast);

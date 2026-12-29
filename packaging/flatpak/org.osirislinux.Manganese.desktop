@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Manganese
+Comment=Privacy-oriented Chromium browser
+Exec=manganese-launcher %U
+Icon=org.osirislinux.Manganese
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;
+StartupNotify=true
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
